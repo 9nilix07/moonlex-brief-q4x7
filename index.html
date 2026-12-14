@@ -11,10 +11,12 @@
     --ink:#2b241d; --ink-soft:#6f6355; --line:#ecdfd0;
   }
   *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;font-size:17px}
+  @media(min-width:1600px){html{font-size:19px}}
+  @media(max-width:640px){html{font-size:15.5px}}
   body{
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-    background:var(--cream);color:var(--ink);line-height:1.65;
+    background:var(--cream);color:var(--ink);line-height:1.7;
     -webkit-font-smoothing:antialiased;
   }
 
@@ -48,7 +50,7 @@
     .nav-links a{padding:6px 10px;font-size:12.5px}
     main{margin-left:0}
   }
-  .wrap{max-width:860px;margin:0 auto;padding:0 40px}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 clamp(24px,4vw,56px)}
   @media(max-width:640px){.wrap{padding:0 20px}}
 
   /* ══ HERO：滚动日出 ══ */
@@ -86,9 +88,9 @@
   .rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
 
   /* KSP */
-  .ksp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:14px}
+  .ksp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-bottom:14px}
   .ksp{
-    background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px;
+    background:var(--white);border:1px solid var(--line);border-radius:18px;padding:30px;
     transition:transform .3s,box-shadow .3s,border-color .3s;
   }
   .ksp:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(201,127,62,.14);border-color:var(--amber)}
@@ -102,8 +104,8 @@
   .sub-list strong{color:var(--ink)}
 
   /* 可视化拍法 */
-  .proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-  .proof .p{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px;transition:transform .3s,box-shadow .3s}
+  .proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .proof .p{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:28px;transition:transform .3s,box-shadow .3s}
   .proof .p:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(201,127,62,.12)}
   .proof .t{font-weight:800;font-size:15px;margin-bottom:8px;color:var(--amber-deep)}
   .proof p{font-size:13.5px;color:var(--ink-soft)}
@@ -119,7 +121,7 @@
   .pb-panel{display:none;animation:fadeUp .45s ease}
   .pb-panel.show{display:block}
   @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-  .playbook{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:0 8px 26px rgba(201,127,62,.07)}
+  .playbook{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:36px;box-shadow:0 8px 26px rgba(201,127,62,.07)}
   .playbook-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:8px}
   .playbook-head .who{font-size:19px;font-weight:800}
   .plat{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--amber-deep);border-radius:99px;padding:4px 12px;font-weight:700}
@@ -142,7 +144,7 @@
   /* Must / avoid */
   .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   @media(max-width:640px){.two-col{grid-template-columns:1fr}}
-  .box{border-radius:16px;padding:24px}
+  .box{border-radius:18px;padding:30px}
   .box.do{background:#f0f7ef;border:1px solid #cfe5cd}
   .box.dont{background:#fbeee9;border:1px solid #f0d3c8}
   .box h4{font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px}
@@ -162,6 +164,31 @@
 
   /* 顶部进度条 */
   .progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--amber),#f6c98f);width:0;z-index:99}
+
+  /* 产品图 banner + 官网 CTA */
+  .pimg{
+    margin:34px 0 8px;border-radius:20px;overflow:hidden;box-shadow:0 18px 46px rgba(201,127,62,.18);
+    border:1px solid var(--line);
+  }
+  .pimg img{display:block;width:100%;height:auto}
+  .pimg .cap{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+    background:var(--white);padding:16px 22px;font-size:13px;color:var(--ink-soft);
+  }
+  .cta{
+    display:inline-flex;align-items:center;gap:8px;background:var(--amber);color:#fff;
+    text-decoration:none;font-weight:700;font-size:13.5px;border-radius:99px;padding:10px 22px;
+    transition:transform .2s,box-shadow .2s;box-shadow:0 6px 18px rgba(230,157,90,.35);
+  }
+  .cta:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(230,157,90,.45)}
+  .hero-cta{margin-top:30px}
+  .site-strip{
+    margin:44px 0 8px;background:linear-gradient(120deg,#2b241d,#4a3a28);color:#f6e8d6;
+    border-radius:18px;padding:26px 30px;display:flex;flex-wrap:wrap;align-items:center;
+    justify-content:space-between;gap:16px;
+  }
+  .site-strip .t{font-weight:800;font-size:17px}
+  .site-strip .s{font-size:13px;opacity:.75;margin-top:4px}
 </style>
 </head>
 <body>
@@ -191,6 +218,7 @@
     <h1>Creator Content Brief<br><em>The Adaptive Sleep Light</em></h1>
     <p class="tagline">One line to remember: <strong>It wakes you at your lightest moment of sleep, with light</strong> — not an alarm ripping you out of a dream.</p>
     <div class="hero-meta">PRE-SALE CAMPAIGN · DEC 2026 – MAR 2027 · IG REELS / YOUTUBE / TIKTOK</div>
+    <div class="hero-cta"><a class="cta" href="https://candle.moonlex.tech/" target="_blank" rel="noopener">Explore the official site ↗</a></div>
   </div>
   <div class="scroll-hint">Scroll</div>
 </header>
@@ -202,6 +230,14 @@
   <div class="sec-label rv">01 · What Candle X Is</div>
   <h2 class="rv">A sleep light that follows your rhythm — a full night, not just an alarm</h2>
   <p class="lead rv">Candle X is an intelligent wake-up light with a built-in AI sleep agent. It follows your whole night: the light dims as you drift off, your phone audio fades with it, a contactless radar watches your sleep stages overnight, and in the morning it wakes you with sunrise light <strong>at your lightest sleep stage</strong> — then gives you one practical suggestion for the day. <strong>No scores. No subscription. Nothing to wear.</strong></p>
+
+  <figure class="pimg rv">
+    <img src="assets/hero_desk.webp" alt="Candle X — adaptive sleep light on a nightstand, warm sunrise glow" loading="lazy">
+    <figcaption class="cap">
+      <span>Product imagery © Moonlex — feel free to reference framing and mood in your own shots.</span>
+      <a class="cta" href="https://candle.moonlex.tech/" target="_blank" rel="noopener">candle.moonlex.tech ↗</a>
+    </figcaption>
+  </figure>
 
   <div class="ksp-grid">
     <div class="ksp hero-ksp rv">
@@ -436,6 +472,16 @@
   </div>
 </section>
 
+</div>
+
+<div class="wrap">
+  <div class="site-strip rv">
+    <div>
+      <div class="t">Want the full brand story?</div>
+      <div class="s">Specs, visuals and the living product page — all on the official site.</div>
+    </div>
+    <a class="cta" href="https://candle.moonlex.tech/" target="_blank" rel="noopener">Visit candle.moonlex.tech ↗</a>
+  </div>
 </div>
 
 <footer>

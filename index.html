@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Candle X · Creator Content Brief — Moonlex</title>
+<style>
+  :root{
+    --amber:#e69d5a;
+    --amber-soft:#f2c194;
+    --night:#141210;
+    --night-2:#1c1917;
+    --night-3:#292524;
+    --brown:#3a312b;
+    --blue-night:#1a1a2e;
+    --text:#efe9e2;
+    --text-dim:#b8aea2;
+    --line:rgba(230,157,90,.18);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--night);color:var(--text);line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px}
+
+  /* ── HERO ── */
+  header{
+    background:linear-gradient(180deg,var(--blue-night) 0%,var(--night-2) 55%,#3a2c20 100%);
+    padding:96px 0 72px;text-align:center;position:relative;overflow:hidden;
+  }
+  header .glow{
+    position:absolute;left:50%;bottom:-140px;transform:translateX(-50%);
+    width:420px;height:280px;border-radius:50%;
+    background:radial-gradient(ellipse at center,rgba(230,157,90,.35),transparent 70%);
+    pointer-events:none;
+  }
+  .brand{font-size:13px;letter-spacing:.35em;text-transform:uppercase;color:var(--amber);margin-bottom:18px}
+  h1{font-size:clamp(30px,5vw,46px);font-weight:700;letter-spacing:-.01em;line-height:1.2}
+  h1 em{font-style:normal;color:var(--amber)}
+  .tagline{margin-top:18px;font-size:clamp(16px,2.4vw,20px);color:var(--text-dim);max-width:620px;margin-left:auto;margin-right:auto}
+  .tagline strong{color:var(--text)}
+  .hero-meta{margin-top:28px;font-size:12.5px;color:var(--text-dim);letter-spacing:.08em}
+
+  /* ── SECTIONS ── */
+  section{padding:64px 0 8px}
+  .sec-label{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--amber);margin-bottom:10px}
+  h2{font-size:clamp(22px,3.4vw,30px);font-weight:700;margin-bottom:14px;letter-spacing:-.01em}
+  .lead{color:var(--text-dim);max-width:720px;margin-bottom:28px}
+  .lead strong{color:var(--text)}
+
+  /* KSP cards */
+  .ksp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-bottom:12px}
+  .ksp{
+    background:var(--night-2);border:1px solid var(--line);border-radius:14px;padding:22px;
+    transition:border-color .2s;
+  }
+  .ksp:hover{border-color:rgba(230,157,90,.45)}
+  .ksp .num{font-size:11px;letter-spacing:.2em;color:var(--amber);margin-bottom:8px}
+  .ksp h3{font-size:17px;margin-bottom:8px}
+  .ksp p{font-size:13.5px;color:var(--text-dim)}
+  .ksp.hero-ksp{grid-column:1/-1;background:linear-gradient(135deg,#2a2118,var(--night-2));border-color:rgba(230,157,90,.4)}
+  .ksp.hero-ksp h3{font-size:19px}
+
+  .sub-list{margin-top:10px;padding-left:18px;color:var(--text-dim);font-size:13.5px}
+  .sub-list li{margin-bottom:5px}
+
+  /* One-liner */
+  .oneliner{
+    margin:34px 0;padding:26px 28px;border-left:3px solid var(--amber);
+    background:var(--night-2);border-radius:0 14px 14px 0;
+    font-size:clamp(17px,2.6vw,21px);font-weight:600;line-height:1.5;
+  }
+  .oneliner span{color:var(--amber)}
+
+  /* Creator playbooks */
+  .playbook{
+    background:var(--night-2);border:1px solid var(--line);border-radius:16px;
+    padding:28px;margin-bottom:18px;
+  }
+  .playbook-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;margin-bottom:6px}
+  .playbook-head .who{font-size:19px;font-weight:700}
+  .playbook-head .plat{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--night);background:var(--amber);border-radius:99px;padding:3px 12px;font-weight:600}
+  .playbook .why{font-size:13.5px;color:var(--text-dim);margin-bottom:16px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:640px){.cols{grid-template-columns:1fr}}
+  .col h4{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);margin-bottom:10px}
+  .col ul{padding-left:18px;font-size:13.5px;color:var(--text-dim)}
+  .col li{margin-bottom:7px}
+  .col li strong{color:var(--text)}
+  .hook{
+    display:block;background:var(--night-3);border-radius:10px;padding:10px 14px;
+    font-size:13px;color:var(--text);margin-bottom:8px;font-style:italic;
+  }
+  .hook::before{content:"“";color:var(--amber)}
+  .hook::after{content:"”";color:var(--amber)}
+
+  /* Visual proof */
+  .proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .proof .p{background:var(--night-2);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .proof .p .t{font-weight:700;font-size:15px;margin-bottom:8px;color:var(--amber-soft)}
+  .proof .p p{font-size:13.5px;color:var(--text-dim)}
+
+  /* Must / avoid */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:640px){.two-col{grid-template-columns:1fr}}
+  .box{border-radius:14px;padding:22px}
+  .box.do{background:#1b241c;border:1px solid rgba(110,190,130,.25)}
+  .box.dont{background:#241a17;border:1px solid rgba(220,110,90,.25)}
+  .box h4{font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:12px}
+  .box.do h4{color:#8fd6a0}
+  .box.dont h4{color:#e8988a}
+  .box ul{padding-left:18px;font-size:13.5px;color:var(--text-dim)}
+  .box li{margin-bottom:8px}
+  .box li strong{color:var(--text)}
+
+  /* Disclosure bar */
+  .compliance{
+    margin-top:40px;background:var(--night-3);border:1px dashed rgba(230,157,90,.4);
+    border-radius:14px;padding:22px 26px;font-size:13.5px;color:var(--text-dim);
+  }
+  .compliance strong{color:var(--amber)}
+
+  footer{
+    margin-top:72px;padding:40px 0 56px;border-top:1px solid var(--line);
+    text-align:center;font-size:12.5px;color:var(--text-dim);
+  }
+  footer .logo{font-size:13px;letter-spacing:.35em;text-transform:uppercase;color:var(--amber);margin-bottom:8px}
+  a{color:var(--amber)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="brand">Moonlex · Candle X</div>
+    <h1>Creator Content Brief<br><em>The Adaptive Sleep Light</em></h1>
+    <p class="tagline">One line to remember: <strong>It wakes you at your lightest moment of sleep, with light</strong> — not an alarm ripping you out of a dream.</p>
+    <div class="hero-meta">Pre-sale campaign · Dec 2026 – Mar 2027 · IG Reels / YouTube / TikTok</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- ═══ 1. PRODUCT ═══ -->
+<section id="product">
+  <div class="sec-label">01 · What Candle X Is</div>
+  <h2>A sleep light that follows your rhythm — a full night, not just an alarm</h2>
+  <p class="lead">Candle X is an intelligent wake-up light with a built-in AI sleep agent. It follows your whole night: the light dims as you drift off, your phone audio fades with it, a contactless radar watches your sleep stages overnight, and in the morning it wakes you with sunrise light <strong>at your lightest sleep stage</strong> — then gives you one practical suggestion for the day. <strong>No scores. No subscription. Nothing to wear.</strong></p>
+
+  <div class="ksp-grid">
+    <div class="ksp hero-ksp">
+      <div class="num">KSP 1 · THE DIFFERENTIATOR</div>
+      <h3>Adaptive Wake-Up — light at your lightest sleep</h3>
+      <p>A 60GHz radar + algorithm tracks your sleep cycle and finds <strong>your</strong> lightest moment shortly before your set time, then raises a simulated sunrise. Light gently lowers melatonin, so you surface naturally instead of being jolted awake mid–deep-sleep. If light alone doesn't do it, soft sound (e.g. white noise) steps in.</p>
+    </div>
+    <div class="ksp">
+      <div class="num">KSP 2</div>
+      <h3>Contactless Sleep Tracking</h3>
+      <p>Millimeter-wave radar monitors sleep stages and breathing from the nightstand. No watch, no ring, nothing to charge or wear. (Fun fact: a night of radar exposure is less than eating half a banana.)</p>
+    </div>
+    <div class="ksp">
+      <div class="num">KSP 3</div>
+      <h3>Falls Asleep With You</h3>
+      <p>When it detects you've fallen asleep, the light dims and turns off automatically — and your phone's Bluetooth audio fades out and screen locks too. The whole room powers down with you.</p>
+    </div>
+    <div class="ksp">
+      <div class="num">KSP 4</div>
+      <h3>Dot-Matrix Display</h3>
+      <p>A playful LED dot-matrix face with holiday easter eggs — the visual personality of the product, and your most filmable detail.</p>
+    </div>
+  </div>
+
+  <ul class="sub-list">
+    <li><strong>Also worth showing:</strong> AI voice control (set alarms by talking) · motion-sensing night light (walks up = lights on) · 1800K–6000K adjustable warmth · white noise · 3 tactile physical buttons</li>
+    <li><strong>Moonlex App:</strong> "Tonight" scene customization · weekly wake-up plans (skip or adjust anytime) · morning sleep report + weekly trends · one actionable suggestion per morning (advice, never a score) · full privacy controls incl. radar off-switch</li>
+    <li><strong>No subscription.</strong> Pricing will sit well below the leading wake-up light — final price to be confirmed by brand.</li>
+  </ul>
+</section>
+
+<!-- ═══ 2. HOW TO SHOW "LIGHT SLEEP" ═══ -->
+<section id="proof">
+  <div class="sec-label">02 · The Creative Challenge</div>
+  <h2>"Light sleep" can't be filmed — so film the evidence it worked</h2>
+  <p class="lead">The magic moment is invisible. Don't try to show a sleep stage; show <strong>proof that it picked the right moment</strong> — the time on the clock, the curve in the app, the state of the person.</p>
+  <div class="proof">
+    <div class="p">
+      <div class="t">① Timestamp + App Replay</div>
+      <p>Set your wake time for 7:00 → wake up and film the clock at 6:46 → open the app and point at the curve: "It didn't wait for 7. At 6:46 I was sleeping light — so that's when it woke me."</p>
+    </div>
+    <div class="p">
+      <div class="t">② Phone Alarm vs. Candle X</div>
+      <p>Act out both mornings: the phone-alarm morning (groggy, snooze, dread) vs. the light morning (surface slowly, eyes open before sound). Voiceover explains the light-sleep window.</p>
+    </div>
+    <div class="p">
+      <div class="t">③ The Streak</div>
+      <p>"Day N with Candle X and I still haven't hit snooze once." A montage of daily wake-up timestamps — "it's a slightly different time every day, because it finds my lightest moment every day."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 3. CREATOR PLAYBOOKS ═══ -->
+<section id="playbooks">
+  <div class="sec-label">03 · Your Playbook</div>
+  <h2>Find your content type below — pick the angle that fits your channel</h2>
+  <p class="lead">These are starting points, not scripts. The best Candle X content comes from <strong>your real routine</strong> — use the product for a few days first, then build the video around what genuinely surprised you.</p>
+
+  <!-- A -->
+  <div class="playbook">
+    <div class="playbook-head"><span class="who">A · Sleep-Tech Reviewers</span><span class="plat">YouTube long-form</span></div>
+    <p class="why">You've tested Hatch, Oura, Eight Sleep or similar. Your audience searches before they buy — this video is what they'll find.</p>
+    <div class="cols">
+      <div class="col">
+        <h4>Structure</h4>
+        <ul>
+          <li><strong>Two-video arc:</strong> ① unboxing + first impressions, ② 2–3 week revisit with real verdict. The adaptive wake-up can only be judged after real use — the revisit is where trust is built</li>
+          <li><strong>Full night story:</strong> wind-down → contactless tracking → adaptive wake → morning suggestion. One video, the whole loop</li>
+          <li>Chapter markers + searchable title ("Candle X review", comparisons welcome after real testing)</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h4>Angles & hooks</h4>
+        <span class="hook">Wake-up lights have one problem: they wake you by the clock, not by your sleep. This one watches your sleep.</span>
+        <span class="hook">I tracked my sleep for 3 weeks with nothing on my body.</span>
+        <li>Compare on philosophy, not spec wars: <strong>advice, not scores</strong> — how that changes your mornings</li>
+      </div>
+    </div>
+  </div>
+
+  <!-- B -->
+  <div class="playbook">
+    <div class="playbook-head"><span class="who">B · Wellness & Routine Creators</span><span class="plat">IG Reels</span></div>
+    <p class="why">Evening wind-downs, slow mornings, becoming-a-morning-person arcs. Your audience is 35–54 and buys rituals, not gadgets.</p>
+    <div class="cols">
+      <div class="col">
+        <h4>Scenes</h4>
+        <ul>
+          <li><strong>Evening ritual:</strong> light dims as you read, room goes dark on its own when you drift off, phone goes quiet with it</li>
+          <li><strong>The morning transformation:</strong> dark winter morning → warm sunrise glow on your face → coffee, no snooze</li>
+          <li>Bedside table aesthetic shot — the dot-matrix display is your macro moment</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h4>Angles & hooks</h4>
+        <span class="hook">My alarm used to yank me out of deep sleep. Now light wakes me when I'm already almost awake.</span>
+        <span class="hook">POV: it's 6:40 in January and you don't hate mornings anymore.</span>
+        <span class="hook">I stopped sleeping with a watch on — this tracks my night from the nightstand.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- C -->
+  <div class="playbook">
+    <div class="playbook-head"><span class="who">C · New Moms</span><span class="plat">IG Reels</span></div>
+    <p class="why">The content is about <strong>mom's own sleep</strong>, not the baby's — that's the fresh angle. Broken nights, one precious morning.</p>
+    <div class="cols">
+      <div class="col">
+        <h4>Scenes</h4>
+        <ul>
+          <li>Night: baby finally down → you collapse → light and phone fade out with you, zero effort</li>
+          <li>Morning: up before the kids, woken gently in a light phase — a rare morning that doesn't start with a shock</li>
+          <li>App morning report as "the one quiet moment with my coffee"</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h4>Angles & hooks</h4>
+        <span class="hook">Someone finally watches over MY sleep.</span>
+        <span class="hook">My kids have a bedtime routine. For the first time in years, so do I.</span>
+        <li>Contrast beat: being woken by a crying baby vs. being woken by light — the mornings you <em>do</em> get to sleep matter twice as much</li>
+      </div>
+    </div>
+  </div>
+
+  <!-- D -->
+  <div class="playbook">
+    <div class="playbook-head"><span class="who">D · Shift Workers · Nurses / Doctors</span><span class="plat">IG Reels · TikTok</span></div>
+    <p class="why">Rotating schedules, sleeping at noon, waking in the dark. For you this isn't a nicer morning — it's the only sane way to wake up at all.</p>
+    <div class="cols">
+      <div class="col">
+        <h4>Scenes</h4>
+        <ul>
+          <li>Home after night shift → blackout room → the light builds an <strong>artificial sunrise at 2pm</strong> because that's your morning</li>
+          <li>Schedule changes weekly? The wake-up plan flexes by weekday — your body doesn't have to suffer the roster</li>
+          <li>Day-sleep nap → wake for shift, light + white noise instead of a jarring alarm</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h4>Angles & hooks</h4>
+        <span class="hook">My schedule changes every week. My wake-up light just follows it.</span>
+        <span class="hook">How I wake up at 2pm feeling like it's 7am.</span>
+        <li>Most authentic props you already own: scrubs, badge, blackout curtains, the post-shift collapse</li>
+      </div>
+    </div>
+  </div>
+
+  <!-- E -->
+  <div class="playbook">
+    <div class="playbook-head"><span class="who">E · Travel & Hotel</span><span class="plat">IG Reels · optional</span></div>
+    <p class="why">Jet lag and unfamiliar hotel rooms are where sleep rhythm breaks — a portable ritual that travels with you.</p>
+    <div class="cols">
+      <div class="col">
+        <h4>Scenes</h4>
+        <ul>
+          <li>Candle X on a hotel nightstand — your sunrise, in any time zone</li>
+          <li>First-morning-in-a-new-city wake-up, curtains closed, light doing the work</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h4>Angles & hooks</h4>
+        <span class="hook">I packed my sunrise.</span>
+        <span class="hook">Jet lag tip nobody talks about: bring your own morning.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 4. SHOT LIST ═══ -->
+<section id="shots">
+  <div class="sec-label">04 · Shot List & Craft</div>
+  <h2>What must be in the video</h2>
+  <div class="two-col">
+    <div class="box do">
+      <h4>✓ Must shoot</h4>
+      <ul>
+        <li><strong>The wake-up:</strong> sunrise light gradually brightening in the morning (we'll set a dedicated demo mode in your app)</li>
+        <li><strong>The wind-down:</strong> light dimming off after you fall asleep at night</li>
+        <li><strong>The morning app moment:</strong> opening the app to your sleep report / suggestion</li>
+        <li><strong>Bedside setting:</strong> the product lives on the nightstand — it must appear in a real bedroom</li>
+        <li><strong>Hook in the first third</strong> of the video, vertical 9:16 for Reels (horizontal for YouTube)</li>
+      </ul>
+    </div>
+    <div class="box do">
+      <h4>＋ Bonus points</h4>
+      <ul>
+        <li>Setting an alarm by voice</li>
+        <li>Motion-sensing light when you walk in</li>
+        <li>White noise / Bluetooth audio fading out</li>
+        <li>Dot-matrix display easter eggs (macro shot!)</li>
+        <li>Physical buttons in use</li>
+      </ul>
+    </div>
+  </div>
+  <ul class="sub-list" style="margin-top:16px">
+    <li><strong>Craft notes:</strong> lock your exposure when filming the light transitions so the gradient reads clearly · natural, high-end look — no heavy filters · quiet, calm pacing fits the brand</li>
+  </ul>
+</section>
+
+<!-- ═══ 5. GUARDRAILS ═══ -->
+<section id="guardrails">
+  <div class="sec-label">05 · Copy Guardrails</div>
+  <h2>Say it right — a few hard rules</h2>
+  <div class="two-col">
+    <div class="box do">
+      <h4>✓ Language we love</h4>
+      <ul>
+        <li>"Gentle wake-up" · "sunrise light" · "woken by light, not noise"</li>
+        <li>"Nothing to wear" · "tracks from the nightstand" · "wake up knowing how you slept"</li>
+        <li>"Calm" · "quiet companion" · "it just knows"</li>
+        <li>Framing: <strong>"My old alarm only knew the time. Candle X knows my sleep."</strong></li>
+      </ul>
+    </div>
+    <div class="box dont">
+      <h4>✗ Please avoid</h4>
+      <ul>
+        <li><strong>No medical claims:</strong> never "treats insomnia" or "medical results" — say "sleep experience", "soothing", "gentle"</li>
+        <li><strong>No absolutes:</strong> no "guaranteed better sleep", "100% accurate"</li>
+        <li><strong>No mic/privacy claims:</strong> don't say "doesn't record" or "collects no data" — the policy is still being finalized</li>
+        <li><strong>Don't bash wearables</strong> — just say "nothing to wear" and let it speak</li>
+        <li><strong>Wake-window wording:</strong> the app doesn't set a wake "window" — say: "shortly before your set time, it finds your lightest moment to wake you"</li>
+        <li><strong>Don't title the video around "auto light-off"</strong> alone (tests flat) — show it in footage instead</li>
+        <li>No spec-dumping or "you NEED this" hard-sell energy</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="compliance">
+    <strong>Disclosure & tags:</strong> Please tag <strong>@candlex.tech</strong> in the post, and include proper ad disclosure per FTC / platform rules (#ad or the platform's paid-partnership label). Keep promo codes and launch offers in the caption — not inside the video itself.
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div class="logo">Moonlex · Candle X</div>
+  <div>Questions anytime — reply to your campaign contact. We can't wait to see what you make. 🕯️</div>
+</footer>
+
+</body>
+</html>

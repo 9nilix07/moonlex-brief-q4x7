@@ -506,7 +506,10 @@ addEventListener('scroll', onScroll, {passive:true});
 onScroll();
 
 var io = new IntersectionObserver(function(es){
-  es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  es.forEach(function(e){
+    if(e.isIntersecting){ e.target.classList.add('in'); }
+    else if(e.boundingClientRect.top > 0){ e.target.classList.remove('in'); }
+  });
 },{threshold:.12});
 document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
 
